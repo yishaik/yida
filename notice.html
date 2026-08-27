@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>הודעת יידוע · יידה</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=IBM+Plex+Sans+Hebrew:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header no-print">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">יידה</span>
+      <span class="brand-sub">Yida · §11 notice</span>
+    </a>
+    <div class="header-actions">
+      <button type="button" class="btn btn-ghost btn-small" id="printNoticeBtn">הדפסה</button>
+      <a class="btn btn-small" href="index.html">חזרה לטופס</a>
+    </div>
+  </header>
+  <main class="notice-page wrap">
+    <div class="notice-actions no-print" id="noticeMissing" hidden>
+      <p>אין נתונים בכתובת. <a href="index.html">חזרו לטופס</a>.</p>
+    </div>
+    <article class="doc" id="noticeDoc"></article>
+  </main>
+  <footer class="site-footer no-print">
+    <div class="wrap">
+      <span>תל אביב · 2026 · This is not legal advice.</span>
+      <span>יידה אינה טוענת שהלקוח עומד בחוק.</span>
+    </div>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>
