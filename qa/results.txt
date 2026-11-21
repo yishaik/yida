@@ -1,0 +1,20 @@
+PASS sample passes validation
+PASS missing biz rejected
+PASS missing owner rejected
+PASS missing email rejected
+PASS missing phone rejected
+PASS empty collect rejected
+PASS empty how rejected
+PASS empty why rejected
+PASS empty who rejected
+PASS notice has eight sections and bilingual disclaimer
+PASS WhatsApp output is four lines
+PASS drawer output includes business and disclaimer
+PASS Hebrew share hash round-trips
+PASS malformed JSON hash handled
+PASS business HTML escaped
+PASS required and voluntary purposes represented
+PASS unsafe website schemes rejected and omitted; HTTP/S accepted
+PASS invalid contact addresses rejected; valid addresses accepted
+PASS invalid shared states handled without crash; valid legacy and versioned states render
+RESULT 19/19 passed; 0 failed

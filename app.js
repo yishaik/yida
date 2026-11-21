@@ -121,11 +121,37 @@
     });
   }
 
+  function safeWebsite(site) {
+    if (typeof site !== "string" || !site.trim()) return "";
+    try {
+      const url = new URL(site);
+      return url.protocol === "https:" || url.protocol === "http:" ? url.href : "";
+    } catch (e) {
+      return "";
+    }
+  }
+
+  function validStateShape(s) {
+    if (!s || typeof s !== "object" || Array.isArray(s)) return false;
+    if (s.v !== undefined && s.v !== 1) return false;
+    if (!["biz", "owner", "email", "phone", "site", "entity", "keep"].every(
+      (key) => typeof s[key] === "string"
+    )) return false;
+    if (!Object.hasOwn(ENTITY, s.entity) || !Object.hasOwn(KEEP, s.keep)) return false;
+    return [["collect", COLLECT], ["how", HOW], ["why", WHY], ["who", WHO]].every(
+      ([key, dict]) => Array.isArray(s[key]) && s[key].every(
+        (value) => typeof value === "string" && Object.hasOwn(dict, value)
+      )
+    );
+  }
+
   function validate(s) {
-    if (!s.biz) return "חסר שם העסק.";
-    if (!s.owner) return "חסר שם איש הקשר.";
-    if (!s.email || !s.email.includes("@")) return "חסר דוא״ל תקין.";
-    if (!s.phone) return "חסר טלפון.";
+    if (!validStateShape(s)) return "פרטי ההודעה אינם תקינים. מלאו את הטופס מחדש.";
+    if (!s.biz.trim()) return "חסר שם העסק.";
+    if (!s.owner.trim()) return "חסר שם איש הקשר.";
+    if (!/^[a-zA-Z0-9.!#$%&'*+\/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]*[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]*[a-zA-Z0-9])?)*$/.test(s.email)) return "חסר דוא״ל תקין.";
+    if (s.site && !safeWebsite(s.site)) return "הזינו כתובת אתר תקינה שמתחילה ב־http:// או https://.";
+    if (!s.phone.trim()) return "חסר טלפון.";
     if (!s.collect.length) return "סמנו לפחות סוג מידע אחד.";
     if (!s.how.length) return "סמנו לפחות ערוץ איסוף אחד.";
     if (!s.why.length) return "סמנו לפחות מטרה אחת.";
@@ -169,10 +195,12 @@
     const raw = location.hash.replace(/^#/, "");
     if (!raw) return null;
     try {
-      return JSON.parse(decodeURIComponent(raw));
+      const state = JSON.parse(decodeURIComponent(raw));
+      return validate(state) ? null : state;
     } catch (e) {
       try {
-        return JSON.parse(decodeURIComponent(decodeURIComponent(raw)));
+        const state = JSON.parse(decodeURIComponent(decodeURIComponent(raw)));
+        return validate(state) ? null : state;
       } catch (e2) {
         return null;
       }
@@ -195,8 +223,9 @@
     const collect = mapJoin(s.collect, COLLECT);
     const how = mapJoin(s.how, HOW);
     const why = mapJoin(s.why, WHY);
-    const siteLine = s.site
-      ? '<p>אתר: <a href="' + esc(s.site) + '">' + esc(s.site) + "</a></p>"
+    const website = safeWebsite(s.site);
+    const siteLine = website
+      ? '<p>אתר: <a href="' + esc(website) + '">' + esc(s.site) + "</a></p>"
       : "";
     return (
       '<p class="doc-kicker">חוק הגנת הפרטיות, התשמ״א–1981 · סעיף 11 · תיקון 13</p>' +
